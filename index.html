@@ -415,7 +415,7 @@ body.member .m-flex{display:flex!important}
         <div class="p px">PLAYER 2</div>
         <div class="row"><div class="av"><svg viewBox="0 0 10 10" shape-rendering="crispEdges"><path fill="#e8ff3a" d="M1 1h8v6H1zM4 7h2v1H4zM2 8h6v1H2z"/><path fill="#0b0f0a" d="M2 2h6v4H2z"/><path fill="#e8ff3a" d="M3 3h1v1H3zM4 4h1v1H4zM3 5h1v1H3zM5 5h2v1H5z"/></svg></div><h3>יש לך משחק</h3></div>
         <p>גישה לקהל זר ופידבק איכותי, והתאמה של המשחק שלך לקהל היעד.</p>
-        <ul class="stats"><li>בודקים מותאמים<b style="--w:90%"></b></li><li>באגים ממוינים לפי חומרה<b style="--w:100%"></b></li><li>פלייטסטים בלייב ואופליין<b style="--w:85%"></b></li></ul>
+        <ul class="stats"><li>בודקים מותאמים<b style="--w:90%"></b></li><li>פלייטסטים בלייב<b style="--w:100%"></b></li><li>פידבק אישי משחקנים<b style="--w:85%"></b></li></ul>
         <a class="btn ghost" data-form href="#">להביא משחק</a>
       </div>
     </div>
@@ -524,7 +524,7 @@ function heD(d){try{return new Date(d+'T12:00').toLocaleDateString('he-IL',{day:
 var LASTB=null;
 function renderBoard(D){LASTB=D;
   var P=(D&&D.players)||[],isM=document.body.classList.contains('member'),form=document.querySelector('[data-form]');var fh=form?form.getAttribute('href'):'#';
-  var T=D&&D.totals;document.getElementById('bTot').innerHTML=T?'<b>'+T.members+'</b> FIGHTERS · <b>'+T.events+'</b> NIGHTS · <b>'+T.bugs+'</b> JABS LANDED':'0 NIGHTS · THE BOARD IS EMPTY';
+  var T=D&&D.totals;document.getElementById('bTot').innerHTML=T?'<b>'+T.members+'</b> FIGHTERS · <b>'+T.events+'</b> NIGHTS · <b>'+T.bugs+'</b> JABS LANDED':'0 NIGHTS · THE BOARD IS WAITING';
   var order=[1,0,2],cls=['r1','r2','r3'],lab=['1ST','2ND','3RD'];
   document.getElementById('bPod').innerHTML=order.map(function(i){var p=P[i];return '<div class="pod '+cls[i]+(p?'':' empty')+'"><div class="av">'+DUDE.replace('CLR',p?CLR[i]:'#2a2823')+'</div><div class="nm">'+(p?esc(p.n):'???')+'</div><div class="pt px">'+(p?p.s+' PTS':'OPEN SLOT')+'</div><div class="blk">'+lab[i]+'</div></div>'}).join('');
   var rows=P.slice(3,10).map(function(p,i){return '<li><span class="rk px">#'+(i+4)+'</span><span class="nm">'+esc(p.n)+'</span><span class="meta">'+p.e+' הופעות · '+p.b+' ג׳אבים</span><span class="sc px">'+p.s+' PTS</span></li>'}).join('');
@@ -532,17 +532,17 @@ function renderBoard(D){LASTB=D;
   document.getElementById('bList').innerHTML=rows+you;
   var L=D&&D.last,el=document.getElementById('bLast');
   if(L){var aw=function(ic,lbl,val){return val?'<div class="award">'+ICO[ic]+'<div><small>'+lbl+'</small><b>'+val+'</b></div></div>':''};
-    el.innerHTML='<span class="px">LAST NIGHT</span><h3>'+esc(L.name)+'</h3><div class="when">'+esc(heD(L.date))+' · '+L.players+' בודקים · '+L.games+' משחקים</div>'+
+    el.innerHTML='<span class="px">LAST FIGHT</span><h3>'+esc(L.name)+'</h3><div class="when">'+esc(heD(L.date))+' · '+L.players+' בודקים · '+L.games+' משחקים</div>'+
     aw('mvp','הופעת הערב',esc(L.mvp))+aw('up','אפרקאט',(L.gold||[]).map(esc).join(', '))+aw('bug','הכי הרבה ג׳אבים',L.bugs?esc(L.bugs.n)+' <span class="px" style="font-size:.4em;color:var(--mute)">'+L.bugs.c+' JABS</span>':'');
-  }else el.innerHTML='<span class="px">LAST NIGHT</span><h3>עוד לא היה ערב</h3><div class="when">אחרי הערב הראשון יופיעו כאן הופעת הערב, האפרקאט, ומי שנחת הכי הרבה ג׳אבים.</div>';
+  }else el.innerHTML='<span class="px">LAST FIGHT</span><h3>עוד לא היה ערב</h3><div class="when">אחרי הערב הראשון יופיעו כאן הופעת הערב, האפרקאט, ומי שנחת הכי הרבה ג׳אבים.</div>';
   document.getElementById('bNote').textContent=(D&&D.updated?'עודכן '+heD(D.updated)+'. ':'')+'פגיעה מדויקת שווה יותר מכמות.';
 }
 document.getElementById('bDict').innerHTML='<span class="px">// </span><b style="color:var(--acc);font-size:.9em">מילון הזירה</b><dl>'+[
  ['ring','הופעה','הגעה לערב פלייטסט','+5'],
  ['bug','ג׳אב','באג שמצאת','+2'],
- ['ko','נוקדאון','משחק שהפלת לפחות פעם אחת',''],
- ['pow','כוח פגיעה','כמה הפידבק שלך עזר למפתח (דירוג 1 עד 5)','×10'],
- ['up','אפרקאט','פידבק שהמפתח סימן כמשנה משחק','+25'],
+ ['ko','נוקאאוט','משחק שהפלת לפחות פעם אחת','+10'],
+ ['pow','כוח פגיעה','כמה הפידבק שלך עזר למפתח (דירוג 1 עד 5)','+1–5'],
+ ['up','אפרקאט','פידבק שהמפתח סימן כמשנה משחק','+10'],
  ['mvp','הופעת הערב','הכי הרבה נקודות בערב האחרון','']
 ].map(function(r){return '<dt>'+ICO[r[0]]+'<b>'+r[1]+'</b></dt><dd>'+r[2]+'</dd><dd class="pt">'+(r[3]||'')+'</dd>'}).join('')+'</dl>';
 var BD=null;try{BD=JSON.parse(document.getElementById('boardData').textContent)}catch(e){}
