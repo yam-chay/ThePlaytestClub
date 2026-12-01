@@ -235,7 +235,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
 .dict dt svg{width:1.6rem;height:1.6rem}
 .dict dt b{font-family:Karantina;font-size:1.45em;line-height:1;white-space:nowrap}
 .dict dd{margin:0;color:var(--mute);font-size:.84em;line-height:1.35}
-.dict dd.pt{color:var(--acc);font-family:Pixel;font-size:.6em;direction:ltr;text-align:left;white-space:nowrap}
+.dict dd.pt{color:var(--acc);font-family:Pixel;font-size:.6em;direction:ltr;text-align:left;white-space:nowrap} .dict dd.pt svg{width:2.6em;height:2.6em;vertical-align:middle} .pod .av{position:relative} .pod .av .crown{position:absolute;left:50%;top:0;width:62%;transform:translate(-50%,-78%)} .crown svg{display:block;width:100%;height:auto} .hs .nm .crown{display:inline-block;width:1.1em;vertical-align:-.1em;margin-inline-end:.35em}
 .bnote{color:var(--mute);font-size:.82em;margin-top:1rem}
 .badmin[hidden]{display:none!important}
 .badmin{margin-top:1.6rem;border:2px dashed var(--hot);padding:1rem 1.2rem;display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
@@ -525,25 +525,25 @@ var LASTB=null;
 function renderBoard(D){LASTB=D;
   var P=(D&&D.players)||[],isM=document.body.classList.contains('member'),form=document.querySelector('[data-form]');var fh=form?form.getAttribute('href'):'#';
   var T=D&&D.totals;document.getElementById('bTot').innerHTML=T?'<b>'+T.members+'</b> FIGHTERS · <b>'+T.events+'</b> NIGHTS · <b>'+T.bugs+'</b> JABS LANDED':'0 NIGHTS · THE BOARD IS WAITING';
-  var order=[1,0,2],cls=['r1','r2','r3'],lab=['1ST','2ND','3RD'];
-  document.getElementById('bPod').innerHTML=order.map(function(i){var p=P[i];return '<div class="pod '+cls[i]+(p?'':' empty')+'"><div class="av">'+DUDE.replace('CLR',p?CLR[i]:'#2a2823')+'</div><div class="nm">'+(p?esc(p.n):'???')+'</div><div class="pt px">'+(p?p.s+' PTS':'OPEN SLOT')+'</div><div class="blk">'+lab[i]+'</div></div>'}).join('');
-  var rows=P.slice(3,10).map(function(p,i){return '<li><span class="rk px">#'+(i+4)+'</span><span class="nm">'+esc(p.n)+'</span><span class="meta">'+p.e+' הופעות · '+p.b+' ג׳אבים</span><span class="sc px">'+p.s+' PTS</span></li>'}).join('');
+  var order=[1,0,2],cls=['r1','r2','r3'],lab=['1ST','2ND','3RD'];var CH=D&&D.last&&D.last.mvp,isCh=function(p){return !!(p&&CH&&p.n===CH)},CR='<span class="crown" title="הופעת הערב">'+ICO.mvp+'</span>';
+  document.getElementById('bPod').innerHTML=order.map(function(i){var p=P[i];return '<div class="pod '+cls[i]+(p?'':' empty')+'"><div class="av">'+(isCh(p)?CR:'')+DUDE.replace('CLR',p?CLR[i]:'#2a2823')+'</div><div class="nm">'+(p?esc(p.n):'???')+'</div><div class="pt px">'+(p?p.s+' PTS':'OPEN SLOT')+'</div><div class="blk">'+lab[i]+'</div></div>'}).join('');
+  var rows=P.slice(3,10).map(function(p,i){return '<li><span class="rk px">#'+(i+4)+'</span><span class="nm">'+(isCh(p)?CR:'')+esc(p.n)+'</span><span class="meta">'+p.e+' הופעות · '+p.b+' ג׳אבים</span><span class="sc px">'+p.s+' PTS</span></li>'}).join('');
   var you=isM?'':'<li class="you"><span class="rk px">#'+(Math.max(P.length,3)+1)+'</span><span class="nm">YOUR NAME HERE</span><a href="'+esc(fh)+'" target="_blank" rel="noopener">להירשם ולהיכנס לטבלה ◀</a></li>';
   document.getElementById('bList').innerHTML=rows+you;
   var L=D&&D.last,el=document.getElementById('bLast');
   if(L){var aw=function(ic,lbl,val){return val?'<div class="award">'+ICO[ic]+'<div><small>'+lbl+'</small><b>'+val+'</b></div></div>':''};
     el.innerHTML='<span class="px">LAST FIGHT</span><h3>'+esc(L.name)+'</h3><div class="when">'+esc(heD(L.date))+' · '+L.players+' בודקים · '+L.games+' משחקים</div>'+
     aw('mvp','הופעת הערב',esc(L.mvp))+aw('up','אפרקאט',(L.gold||[]).map(esc).join(', '))+aw('bug','הכי הרבה ג׳אבים',L.bugs?esc(L.bugs.n)+' <span class="px" style="font-size:.4em;color:var(--mute)">'+L.bugs.c+' JABS</span>':'');
-  }else el.innerHTML='<span class="px">LAST FIGHT</span><h3>הקרב הראשון בדרך</h3><div class="when">השתתפו בקרבות ובדקו משחקים כדי להתחרות בטבלה ולזכות בפרסים. כאן יופיעו הופעת הקרב, האפרקאט, ומי שנחת הכי הרבה ג׳אבים.</div>';
+  }else el.innerHTML='<span class="px">LAST FIGHT</span><h3>הקרב הראשון בדרך</h3><div class="when">השתתפו בקרבות ובדקו משחקים כדי להתחרות בטבלה ולזכות בפרסים. כאן יופיעו הופעת הערב, האפרקאט, ומי שנחת הכי הרבה ג׳אבים.</div>';
   document.getElementById('bNote').textContent=(D&&D.updated?'עודכן '+heD(D.updated)+'. ':'')+'פגיעה מדויקת שווה יותר מכמות.';
 }
 document.getElementById('bDict').innerHTML='<span class="px">// </span><b style="color:var(--acc);font-size:.9em">מילון הזירה</b><dl>'+[
  ['ring','הופעה','הגעה לערב פלייטסט','+5'],
  ['bug','ג׳אב','באג שמצאת','+2'],
  ['ko','נוקאאוט','משחק שהפלת לפחות פעם אחת','+10'],
- ['pow','כוח פגיעה','כמה הפידבק שלך עזר למפתח (דירוג 1 עד 5)','+1–5'],
+ ['pow','כוח פגיעה','כמה הפידבק שלך עזר למפתח (דירוג 1 עד 5)','+1-5'],
  ['up','אפרקאט','פידבק שהמפתח סימן כמשנה משחק','+10'],
- ['mvp','הופעת הערב','הכי הרבה נקודות בערב האחרון','']
+ ['mvp','הופעת הערב','הכי הרבה נקודות בערב האחרון. הכתר נשאר עליו עד הערב הבא',ICO.mvp]
 ].map(function(r){return '<dt>'+ICO[r[0]]+'<b>'+r[1]+'</b></dt><dd>'+r[2]+'</dd><dd class="pt">'+(r[3]||'')+'</dd>'}).join('')+'</dl>';
 var BD=null;try{BD=JSON.parse(document.getElementById('boardData').textContent)}catch(e){}
 renderBoard(BD);
