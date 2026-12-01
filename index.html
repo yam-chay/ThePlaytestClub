@@ -535,7 +535,7 @@ function renderBoard(D){LASTB=D;
     el.innerHTML='<span class="px">LAST FIGHT</span><h3>'+esc(L.name)+'</h3><div class="when">'+esc(heD(L.date))+' · '+L.players+' בודקים · '+L.games+' משחקים</div>'+
     aw('mvp','הופעת הערב',esc(L.mvp))+aw('up','אפרקאט',(L.gold||[]).map(esc).join(', '))+aw('bug','הכי הרבה ג׳אבים',L.bugs?esc(L.bugs.n)+' <span class="px" style="font-size:.4em;color:var(--mute)">'+L.bugs.c+' JABS</span>':'');
   }else el.innerHTML='<span class="px">LAST FIGHT</span><h3>הקרב הראשון בדרך</h3><div class="when">השתתפו בקרבות ובדקו משחקים כדי להתחרות בטבלה ולזכות בפרסים. כאן יופיעו הופעת הערב, האפרקאט, ומי שהנחית הכי הרבה ג׳אבים.</div>';
-  document.getElementById('bNote').textContent=(D&&D.updated?'עודכן '+heD(D.updated)+'. ':'')+'פגיעה מדויקת שווה יותר מכמות. הניקוד מתעדכן עד 48 שעות אחרי כל קרב, אחרי שהבודקים והמפתחים מילאו את טופסי הדירוג.';
+  document.getElementById('bNote').textContent=(D&&D.updated?'עודכן '+heD(D.updated)+'. ':'')+'הניקוד מתעדכן עד 48 שעות אחרי כל קרב, אחרי שהבודקים והמפתחים מילאו את טופסי הדירוג.';
 }
 document.getElementById('bDict').innerHTML='<span class="px">// </span><b style="color:var(--acc);font-size:.9em">מילון הזירה</b><dl>'+[
  ['ring','הופעה','הגעה לערב פלייטסט','+5'],
@@ -543,7 +543,7 @@ document.getElementById('bDict').innerHTML='<span class="px">// </span><b style=
  ['ko','נוקאאוט','משחק שהפלת לפחות פעם אחת','+10'],
  ['pow','כוח פגיעה','כמה הפידבק שלך עזר למפתח (דירוג 1 עד 5)','+1-5'],
  ['up','אפרקאט','פידבק שהמפתח סימן כמשנה משחק','+10'],
- ['mvp','הופעת הערב','הכי הרבה נקודות בערב האחרון. הכתר נשאר עליו עד הערב הבא',ICO.mvp]
+ ['mvp','הופעת הערב','כתר עד הערב הבא',ICO.mvp]
 ].map(function(r){return '<dt>'+ICO[r[0]]+'<b>'+r[1]+'</b></dt><dd>'+r[2]+'</dd><dd class="pt">'+(r[3]||'')+'</dd>'}).join('')+'</dl>';
 var BD=null;try{BD=JSON.parse(document.getElementById('boardData').textContent)}catch(e){}
 renderBoard(BD);
