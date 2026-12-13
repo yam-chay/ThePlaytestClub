@@ -69,6 +69,8 @@ a.rec{color:inherit;text-decoration:none;cursor:pointer} a.rec:hover,a.rec:focus
 .hero .lead{max-width:40ch;font-size:1.1em;color:#dcd7cb}
 .cta{display:flex;flex-wrap:wrap;gap:1rem 1.2rem;align-items:center;margin-top:2rem}
 .fine{color:var(--mute);font-size:.82em;margin-top:1.2rem}
+.wait{display:flex;gap:.8em;align-items:flex-start;max-width:44ch;margin-top:1.6rem;padding:1em 1.1em;border:2px dashed var(--acc);color:#dcd7cb;font-size:1em;line-height:1.5}
+.wait .px{color:var(--acc);font-size:.6em;white-space:nowrap;padding-top:.45em}
 
 /* bug hunt game */
 .game{position:relative;aspect-ratio:4/3.2;background:#0b0f0a;border:2px solid var(--line);overflow:hidden;cursor:crosshair;user-select:none;-webkit-user-select:none;touch-action:manipulation;
@@ -307,9 +309,10 @@ body.member .m-flex{display:flex!important}
         <span class="tag px">ACCESS GRANTED</span>
         <h1 class="k"><span class="l1">אתה בפנים.</span><span class="glitch" data-t="עכשיו אתה יודע את החוקים.">עכשיו אתה יודע את החוקים.</span></h1>
         <p class="lead" style="margin-top:1.2rem">ההזמנה לערב הראשון תגיע אליך ישירות. עד אז, יש לך כמה משימות פתיחה.</p>
+        <p class="wait"><span class="px">PENDING</span><span>הקישור האישי שלך לאתר המועדון בדרך. השופט מאשר כל הרשמה בעצמו, תוך 24 שעות, והקישור יגיע במייל או בוואטסאפ.</span></p>
         <div class="cta">
-          <a class="btn" href="https://theplaytestclubsite.vercel.app/" target="_blank" rel="noopener">להיכנס לאתר המועדון <span class="px">◀</span></a>
-          <a class="btn ghost" href="#quests">המשימות שלי</a>
+          <a class="btn" href="#quests">המשימות שלי <span class="px">◀</span></a>
+          <a class="btn ghost" href="https://theplaytestclubsite.vercel.app/" target="_blank" rel="noopener">כבר יש לי קישור</a>
         </div>
       </div>
       <div class="g-only">
@@ -391,7 +394,7 @@ body.member .m-flex{display:flex!important}
     <p class="intro">שתי משימות קטנות, ואתה מוכן לערב הראשון.</p>
     <ul class="quests">
       <li class="quest done" data-q="join"><div class="cb"></div><div><h3>להירשם למועדון</h3><p>בוצע. ברוך הבא.</p></div><span class="xpv px">✓</span></li>
-      <li class="quest" data-q="discord"><div class="cb"></div><div><h3>להיכנס לאתר המועדון</h3><p>שם יופיעו הקרבות, הטבלה והפרופיל שלך.</p></div><div class="acts"><a class="btn" data-done="discord" href="https://theplaytestclubsite.vercel.app/" target="_blank" rel="noopener">לאתר <span class="px">◀</span></a></div></li>
+      <li class="quest" data-q="discord"><div class="cb"></div><div><h3>להיכנס לאתר המועדון</h3><p>עם הקישור האישי, שיגיע תוך 24 שעות במייל או בוואטסאפ. שם הקרבות, הטבלה, הפרופיל והצ'אט.</p></div><div class="acts"><a class="btn" data-done="discord" href="https://theplaytestclubsite.vercel.app/" target="_blank" rel="noopener">יש לי קישור <span class="px">◀</span></a></div></li>
     </ul>
   </div>
 </section>
@@ -454,7 +457,7 @@ body.member .m-flex{display:flex!important}
         <p class="mute g-only">התאריך נחשף לחברים בלבד. ההזמנה נשלחת למי שנרשם, ומספר המקומות לזירה מוגבל.</p><p class="mute m-only">ההזמנה תגיע אליך באתר או במייל, עם התאריך והמשחקים. לא צריך לעשות כלום, רק לפנות את הערב.</p>
         <div class="load"><div class="b"><i></i></div><div class="px"><span>LOADING...</span><span>99%</span></div></div>
       </div>
-      <a class="btn g-only" data-form href="#">להירשם ולקבל הזמנה <span class="px">◀</span></a><a class="btn m-only" href="https://theplaytestclubsite.vercel.app/" target="_blank" rel="noopener">לאתר המועדון <span class="px">◀</span></a>
+      <a class="btn g-only" data-form href="#">להירשם ולקבל הזמנה <span class="px">◀</span></a><a class="btn ghost m-only" href="https://theplaytestclubsite.vercel.app/" target="_blank" rel="noopener">כבר יש לי קישור <span class="px">◀</span></a>
     </div>
   </div>
 </section>
@@ -496,7 +499,6 @@ var socHtml='';Object.keys(SOCIAL).forEach(function(n){if(SOCIAL[n])socHtml+='<a
 var soc=document.getElementById('soc');if(soc)soc.innerHTML=socHtml;
 if(!socHtml){var qf=document.getElementById('qFollow');if(qf)qf.remove()}
 if(M){
-  document.querySelectorAll('[data-discord]').forEach(function(a){a.href=M.discord||'#';a.target='_blank';a.rel='noopener'});
   var Q={};try{Q=JSON.parse(lsGet('ptc_q')||'{}')}catch(e){}
   function paintQ(){document.querySelectorAll('.quest[data-q]').forEach(function(q){if(Q[q.dataset.q])q.classList.add('done')})}
   paintQ();
